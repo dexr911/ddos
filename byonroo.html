@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أداة إرسال ديسكورد فائقة السرعة - Bayoneroo</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0d0e10 0%, #1a1b1e 100%);
+            color: #dcddde;
+            min-height: 100vh;
+            padding: 15px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #2f3136;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border: 1px solid #40444b;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #40444b;
+        }
+        
+        .header h1 {
+            color: #7289da;
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+        
+        .developer {
+            color: #b9bbbe;
+            font-size: 13px;
+        }
+        
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .panel {
+            background: #36393f;
+            border-radius: 8px;
+            padding: 18px;
+            border: 1px solid #40444b;
+        }
+        
+        .panel-title {
+            color: #7289da;
+            margin-bottom: 12px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 12px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #b9bbbe;
+            font-size: 13px;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #202225;
+            border-radius: 5px;
+            background: #40444b;
+            color: #dcddde;
+            font-size: 13px;
+        }
+        
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #7289da, #5b6eae);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, #677bc4, #4a5a93);
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #43b581, #3ca374);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #f04747, #d84040);
+        }
+        
+        .token-management {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .token-list {
+            background: #40444b;
+            border-radius: 5px;
+            padding: 12px;
+            max-height: 180px;
+            overflow-y: auto;
+            margin-bottom: 12px;
+        }
+        
+        .token-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            margin-bottom: 6px;
+            background: #36393f;
+            border-radius: 4px;
+            border-left: 4px solid #43b581;
+            font-size: 12px;
+        }
+        
+        .token-item.invalid {
+            border-left-color: #f04747;
+        }
+        
+        .token-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .token-username {
+            font-weight: bold;
+            color: #7289da;
+        }
+        
+        .token-status {
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 8px;
+            background: #43b581;
+            color: white;
+        }
+        
+        .token-status.invalid {
+            background: #f04747;
+        }
+        
+        .progress {
+            height: 6px;
+            background: #40444b;
+            border-radius: 3px;
+            margin: 12px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(135deg, #7289da, #5b6eae);
+            width: 0%;
+            transition: width 0.2s ease;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 15px 0;
+        }
+        
+        .stat-box {
+            background: #36393f;
+            padding: 12px;
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid #40444b;
+        }
+        
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #7289da;
+            margin-bottom: 3px;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            color: #b9bbbe;
+        }
+        
+        .result {
+            background: #36393f;
+            padding: 12px;
+            border-radius: 5px;
+            max-height: 150px;
+            overflow-y: auto;
+            margin-top: 15px;
+            border: 1px solid #40444b;
+            font-size: 12px;
+        }
+        
+        .success {
+            color: #43b581;
+        }
+        
+        .error {
+            color: #f04747;
+        }
+        
+        .info {
+            color: #7289da;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+        }
+        
+        .shortcut-hint {
+            font-size: 11px;
+            color: #72767d;
+            margin-top: 3px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #40444b;
+            color: #72767d;
+            font-size: 12px;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #7289da;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .performance-settings {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        
+        .message-count {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .message-count input {
+            width: 60px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ أداة إرسال ديسكورد فائقة السرعة</h1>
+            <div class="developer">تم التطوير بواسطة Bayoneroo</div>
+        </div>
+        
+        <div class="main-grid">
+            <!-- لوحة إدارة التوكنات -->
+            <div class="panel">
+                <div class="panel-title">
+                    <i class="fas fa-key"></i>
+                    إدارة التوكنات
+                </div>
+                
+                <div class="token-management">
+                    <input type="password" id="newToken" placeholder="أدخل التوكن الجديد هنا">
+                    <button class="btn" id="addTokenBtn">
+                        <i class="fas fa-plus"></i>
+                        إضافة
+                    </button>
+                </div>
+                
+                <div class="token-list" id="tokenList">
+                    <!-- سيتم إضافة التوكنات هنا -->
+                </div>
+                
+                <button class="btn btn-danger btn-block" id="clearTokensBtn">
+                    <i class="fas fa-trash"></i>
+                    مسح جميع التوكنات
+                </button>
+            </div>
+            
+            <!-- لوحة الإرسال -->
+            <div class="panel">
+                <div class="panel-title">
+                    <i class="fas fa-paper-plane"></i>
+                    إرسال الرسائل
+                </div>
+                
+                <div class="form-group">
+                    <label for="channelId">معرف القناة:</label>
+                    <input type="text" id="channelId" placeholder="أدخل معرف القناة المستهدفة">
+                </div>
+                
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="enableMention">
+                        <label for="enableMention">تفعيل المنشن</label>
+                    </div>
+                    
+                    <div id="mentionSettings" class="hidden">
+                        <div class="form-group">
+                            <label for="userId">معرف المستخدم:</label>
+                            <input type="text" id="userId" placeholder="أدخل معرف المستخدم">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">الرسالة:</label>
+                    <textarea id="message" placeholder="اكتب الرسالة التي تريد إرسالها" autofocus></textarea>
+                    <div class="shortcut-hint">اضغط Enter للإرسال | Ctrl+Enter لسطر جديد</div>
+                </div>
+                
+                <div class="performance-settings">
+                    <div class="form-group">
+                        <label for="concurrentRequests">الحسابات المتزامنة:</label>
+                        <select id="concurrentRequests">
+                            <option value="10">10 حسابات</option>
+                            <option value="15" selected>15 حسابات</option>
+                            <option value="20">20 حسابات</option>
+                            <option value="25">25 حسابات</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="messagesPerAccount">الرسائل لكل حساب:</label>
+                        <select id="messagesPerAccount">
+                            <option value="1">1 رسالة</option>
+                            <option value="2">2 رسائل</option>
+                            <option value="3">3 رسائل</option>
+                            <option value="4" selected>4 رسائل</option>
+                            <option value="5">5 رسائل</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="btn btn-success btn-block" id="sendButton">
+                    <i class="fas fa-bolt"></i>
+                    إرسال فوري ⚡
+                </button>
+            </div>
+        </div>
+        
+        <!-- شريط التقدم -->
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <!-- الإحصائيات -->
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-value" id="successCount">0</div>
+                <div class="stat-label">نجح</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="errorCount">0</div>
+                <div class="stat-label">فشل</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="totalCount">0</div>
+                <div class="stat-label">المجموع</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="speed">0</div>
+                <div class="stat-label">رسالة/ثانية</div>
+            </div>
+        </div>
+        
+        <!-- النتائج -->
+        <div class="result" id="result"></div>
+        
+        <div class="footer">
+            made by bayoneroo
+        </div>
+    </div>
+
+    <script>
+        // تخزين التوكنات والمعلومات
+        let tokens = [];
+        let successCount = 0;
+        let errorCount = 0;
+        let totalRequests = 0;
+        let startTime = 0;
+
+        // عناصر DOM
+        const newTokenInput = document.getElementById('newToken');
+        const addTokenBtn = document.getElementById('addTokenBtn');
+        const tokenList = document.getElementById('tokenList');
+        const clearTokensBtn = document.getElementById('clearTokensBtn');
+        const channelIdInput = document.getElementById('channelId');
+        const messageTextarea = document.getElementById('message');
+        const sendButton = document.getElementById('sendButton');
+        const resultDiv = document.getElementById('result');
+        const progressBar = document.getElementById('progressBar');
+        const successCountEl = document.getElementById('successCount');
+        const errorCountEl = document.getElementById('errorCount');
+        const totalCountEl = document.getElementById('totalCount');
+        const speedEl = document.getElementById('speed');
+        const enableMentionCheckbox = document.getElementById('enableMention');
+        const mentionSettingsDiv = document.getElementById('mentionSettings');
+        const userIdInput = document.getElementById('userId');
+        const concurrentRequestsSelect = document.getElementById('concurrentRequests');
+        const messagesPerAccountSelect = document.getElementById('messagesPerAccount');
+
+        // تحميل التوكنات المحفوظة
+        loadTokens();
+
+        // أحداث
+        enableMentionCheckbox.addEventListener('change', function() {
+            mentionSettingsDiv.classList.toggle('hidden', !this.checked);
+        });
+
+        addTokenBtn.addEventListener('click', addToken);
+        newTokenInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') addToken();
+        });
+
+        clearTokensBtn.addEventListener('click', clearTokens);
+
+        messageTextarea.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.ctrlKey && !e.shiftKey) {
+                e.preventDefault();
+                sendMessages();
+            }
+        });
+
+        sendButton.addEventListener('click', sendMessages);
+
+        // دالة إضافة التوكن مع التحقق
+        async function addToken() {
+            const token = newTokenInput.value.trim();
+            if (!token) {
+                showResult('error', 'يرجى إدخال التوكن');
+                return;
+            }
+
+            // التحقق من أن التوكن غير مكرر
+            if (tokens.some(t => t.token === token)) {
+                showResult('error', 'هذا التوكن مضاف مسبقاً');
+                return;
+            }
+
+            addTokenBtn.innerHTML = '<div class="loading"></div> جاري التحقق...';
+            addTokenBtn.disabled = true;
+
+            try {
+                // التحقق من صحة التوكن
+                const userInfo = await verifyToken(token);
+                
+                tokens.push({
+                    token: token,
+                    username: userInfo.username,
+                    valid: true
+                });
+                
+                saveTokens();
+                renderTokenList();
+                newTokenInput.value = '';
+                showResult('success', `تم إضافة التوكن بنجاح: ${userInfo.username}`);
+            } catch (error) {
+                tokens.push({
+                    token: token,
+                    username: 'غير صالح',
+                    valid: false
+                });
+                
+                saveTokens();
+                renderTokenList();
+                showResult('error', 'التوكن غير صالح');
+            }
+
+            addTokenBtn.innerHTML = '<i class="fas fa-plus"></i> إضافة';
+            addTokenBtn.disabled = false;
+        }
+
+        // دالة التحقق من صحة التوكن
+        async function verifyToken(token) {
+            const response = await fetch('https://discord.com/api/v9/users/@me', {
+                headers: {
+                    'Authorization': token
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error('Invalid token');
+            }
+
+            const userData = await response.json();
+            return {
+                username: `${userData.username}#${userData.discriminator}`,
+                id: userData.id
+            };
+        }
+
+        // دالة عرض قائمة التوكنات
+        function renderTokenList() {
+            tokenList.innerHTML = '';
+            
+            if (tokens.length === 0) {
+                tokenList.innerHTML = '<div style="text-align: center; color: #72767d; padding: 15px;">لا توجد توكنات مضافة</div>';
+                return;
+            }
+
+            tokens.forEach((tokenObj, index) => {
+                const tokenElement = document.createElement('div');
+                tokenElement.className = `token-item ${tokenObj.valid ? '' : 'invalid'}`;
+                
+                tokenElement.innerHTML = `
+                    <div class="token-info">
+                        <div class="token-username">${tokenObj.username}</div>
+                        <div class="token-status ${tokenObj.valid ? '' : 'invalid'}">
+                            ${tokenObj.valid ? 'نشط' : 'غير صالح'}
+                        </div>
+                    </div>
+                    <button class="btn btn-danger" onclick="removeToken(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                
+                tokenList.appendChild(tokenElement);
+            });
+        }
+
+        // دالة إزالة التوكن
+        function removeToken(index) {
+            tokens.splice(index, 1);
+            saveTokens();
+            renderTokenList();
+            showResult('info', 'تم إزالة التوكن');
+        }
+
+        // دالة مسح جميع التوكنات
+        function clearTokens() {
+            if (confirm('هل أنت متأكد من مسح جميع التوكنات؟')) {
+                tokens = [];
+                saveTokens();
+                renderTokenList();
+                showResult('info', 'تم مسح جميع التوكنات');
+            }
+        }
+
+        // دالة حفظ التوكنات
+        function saveTokens() {
+            localStorage.setItem('discordTokens', JSON.stringify(tokens));
+        }
+
+        // دالة تحميل التوكنات
+        function loadTokens() {
+            const savedTokens = localStorage.getItem('discordTokens');
+            if (savedTokens) {
+                tokens = JSON.parse(savedTokens);
+                renderTokenList();
+            }
+        }
+
+        // دالة إرسال الرسائل - فائقة السرعة
+        async function sendMessages() {
+            const channelId = channelIdInput.value.trim();
+            let message = messageTextarea.value.trim();
+            const enableMention = enableMentionCheckbox.checked;
+            const userId = userIdInput.value.trim();
+            const concurrentRequests = parseInt(concurrentRequestsSelect.value);
+            const messagesPerAccount = parseInt(messagesPerAccountSelect.value);
+
+            // التحقق من المدخلات
+            if (!channelId) {
+                showResult('error', 'يرجى إدخال معرف القناة');
+                return;
+            }
+
+            if (!message) {
+                showResult('error', 'يرجى إدخال الرسالة');
+                return;
+            }
+
+            const validTokens = tokens.filter(t => t.valid);
+            if (validTokens.length === 0) {
+                showResult('error', 'لا توجد توكنات صالحة للإرسال');
+                return;
+            }
+
+            // إعداد الرسالة مع المنشن إذا كان مفعلاً
+            if (enableMention && userId) {
+                message = `<@${userId}> ${message}`;
+            }
+
+            // إعداد الإحصائيات
+            successCount = 0;
+            errorCount = 0;
+            totalRequests = validTokens.length * messagesPerAccount;
+            startTime = Date.now();
+
+            updateStats();
+            progressBar.style.width = '0%';
+            showResult('info', `جاري إرسال ${totalRequests} رسالة...`);
+            sendButton.disabled = true;
+
+            // مسح الرسالة فوراً
+            messageTextarea.value = '';
+
+            // إنشاء مصفوفة من جميع طلبات الإرسال (كل حساب يرسل 4 رسائل)
+            const allRequests = [];
+            validTokens.forEach(tokenObj => {
+                for (let i = 0; i < messagesPerAccount; i++) {
+                    allRequests.push({
+                        token: tokenObj.token,
+                        username: tokenObj.username,
+                        message: message
+                    });
+                }
+            });
+
+            // إرسال جميع الطلبات بشكل متوازي فائق السرعة
+            const batchSize = concurrentRequests;
+            const totalBatches = Math.ceil(allRequests.length / batchSize);
+
+            for (let batchIndex = 0; batchIndex < totalBatches; batchIndex++) {
+                const batchStart = batchIndex * batchSize;
+                const batchEnd = batchStart + batchSize;
+                const currentBatch = allRequests.slice(batchStart, batchEnd);
+
+                // إرسال الدفعة الحالية بشكل متوازي
+                const batchPromises = currentBatch.map(request =>
+                    sendMessageFast(request.token, channelId, request.message)
+                        .then(() => {
+                            successCount++;
+                            showResult('success', `تم: ${request.username}`, false);
+                        })
+                        .catch(error => {
+                            errorCount++;
+                            showResult('error', `فشل: ${request.username}`, false);
+                        })
+                        .finally(updateStats)
+                );
+
+                // انتظار إكمال الدفعة الحالية فقط
+                await Promise.allSettled(batchPromises);
+                
+                // تأخير بسيط جداً بين الدفعات لتجنب الحظر
+                if (batchIndex < totalBatches - 1) {
+                    await new Promise(resolve => setTimeout(resolve, 10));
+                }
+            }
+
+            // عرض النتائج النهائية
+            const endTime = Date.now();
+            const totalTime = (endTime - startTime) / 1000;
+            const requestsPerSecond = totalRequests / totalTime;
+            speedEl.textContent = requestsPerSecond.toFixed(1);
+
+            showResult('info', `✅ تم إرسال ${successCount} من ${totalRequests} رسالة في ${totalTime.toFixed(2)} ثانية (${requestsPerSecond.toFixed(1)} رسالة/ثانية)`);
+            sendButton.disabled = false;
+            messageTextarea.focus();
+        }
+
+        // دالة إرسال الرسالة فائقة السرعة
+        async function sendMessageFast(token, channelId, message) {
+            return new Promise((resolve, reject) => {
+                const xhr = new XMLHttpRequest();
+                xhr.timeout = 3000; // 3 ثواني فقط
+                
+                xhr.open('POST', `https://discord.com/api/v9/channels/${channelId}/messages`, true);
+                xhr.setRequestHeader('Authorization', token);
+                xhr.setRequestHeader('Content-Type', 'application/json');
+                
+                xhr.onload = function() {
+                    if (xhr.status === 200) {
+                        resolve();
+                    } else {
+                        reject(new Error(`Status: ${xhr.status}`));
+                    }
+                };
+                
+                xhr.onerror = function() {
+                    reject(new Error('Network error'));
+                };
+                
+                xhr.ontimeout = function() {
+                    reject(new Error('Timeout'));
+                };
+                
+                xhr.send(JSON.stringify({ content: message }));
+            });
+        }
+
+        // تحديث الإحصائيات
+        function updateStats() {
+            successCountEl.textContent = successCount;
+            errorCountEl.textContent = errorCount;
+            totalCountEl.textContent = totalRequests;
+
+            const progress = totalRequests > 0 ? ((successCount + errorCount) / totalRequests) * 100 : 0;
+            progressBar.style.width = `${progress}%`;
+
+            if (startTime > 0) {
+                const currentTime = Date.now();
+                const elapsedTime = (currentTime - startTime) / 1000;
+                if (elapsedTime > 0) {
+                    const speed = (successCount + errorCount) / elapsedTime;
+                    speedEl.textContent = speed.toFixed(1);
+                }
+            }
+        }
+
+        // عرض النتائج
+        function showResult(type, message, clear = true) {
+            if (clear) {
+                resultDiv.innerHTML = '';
+            }
+
+            const p = document.createElement('p');
+            p.className = type;
+            p.textContent = message;
+
+            resultDiv.appendChild(p);
+            resultDiv.scrollTop = resultDiv.scrollHeight;
+        }
+
+        // جعل الدوال متاحة globally للإزالة
+        window.removeToken = removeToken;
+    </script>
+</body>
+</html>
